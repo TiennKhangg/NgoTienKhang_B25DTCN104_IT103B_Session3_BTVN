@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN2</title>
+</head>
+<body>
+    <script>
+        let returnTotal = Number(prompt("Hôm nay có bao nhiêu người trả sách ?"));
+        let late = 0;
+        for ( let i = 0; i < returnTotal; i++){
+            let name = prompt("Mời bạn nhập tên người trả");
+            let book = prompt("Mời bạn nhập tên sách được trả ");
+            let day = Number(prompt ("Mời bạn nhập số ngày trả"));
+            if(day <= 14){
+                alert("Trả đúng hạn");
+            } else if(15 <= day && day< 21){
+                alert("Trả muộn nhẹ" + "Phạt nhắc nhở");
+                late++;
+            }else if(day > 21){
+                alert("Quá hạn nghiêm trọng + Cần ghi biên bản phạt");
+                late++;
+            }
+        }
+            console.log(`
+            Tổng số lượt trả sách là : ${returnTotal}
+            Số lượt trả muộn (≥ 15 ngày) : ${late}
+            `)
+    </script>
+</body>
+</html>

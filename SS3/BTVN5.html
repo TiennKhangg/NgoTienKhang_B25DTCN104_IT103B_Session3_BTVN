@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN5</title>
+</head>
+<body>
+    <script>
+        let check;
+        let reject = 0;
+        let success = 0;
+        let process = 0;
+        let times = 0;
+        do{
+            check = prompt("Có yêu cầu đặt mượn trước mới không? (có/không)").toLocaleLowerCase();
+            if (check === "có"){
+                let name = prompt("Tên bạn đọc");
+                let bookCode = prompt("Mã sách muốn đặt trước");
+                let day = Number(prompt("Số ngày dự kiến chờ"));
+                if (day > 45){
+                    alert("Từ chối! Thời gian chờ quá lâu (>45 ngày)");
+                    reject++;
+                    continue;
+                }
+                let role = Number(prompt(`
+                Ưu tiên :
+                1 = Sinh viên bình thường 
+                2 = Giảng viên/Nghiên cứu sinh 
+                3 = Nhân viên thư viện / Đặc cách 
+                `));
+                switch(role){
+                    case "1":
+                        if(day <=21){
+                            alert("Đặt trước thành công");
+                            success++;
+                        } else{
+                            alert("Đặt trước tạm thời - Chờ xét duyệt thêm");
+                            process++;
+                        }
+                        break;
+                    
+                    case "2":
+                        if(day <= 30){
+                            alert("Tăng số đặt thành công");
+                            success++;
+                        } else{
+                            alert("Đặt trước tạm thời - Chờ xét duyệt thêm")
+                            process++;
+                        }
+                        break;
+                    case "3":
+                        alert("Đặt trước thành công - Ưu tiên đặc cách cao nhất");
+                        success++;
+                        break;
+                }
+                times++;
+            }
+        } while(check !== "không")
+        document.write(`
+        Tổng số yêu cầu đã được xử lý : ${times} <br>
+        Số yêu cầu được đặt trước thành công : ${success} <br>
+        Số yêu cầu bị từ chối : ${reject} <br>
+        Số yêu cầu chờ xét duyệt : ${process}
+        `)
+    </script>
+</body>
+</html>

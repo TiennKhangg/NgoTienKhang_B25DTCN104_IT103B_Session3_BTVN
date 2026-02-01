@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN1</title>
+</head>
+<body>
+    <script>
+        
+        let borrow= Number(prompt("Mời bạn nhập số lượt mượn:"));
+        
+        if (borrow < 0){
+            alert("Không hợp lệ");
+        }
+        for(let i = 0; i < borrow; i++){
+            let name = prompt("Mời bạn nhập tên người mượn");
+            let book = prompt("Mời bạn nhập tên sách được mượn ");
+            let day = Number(prompt ("Mời bạn nhập số ngày mượn"));
+            if (day <= 14){
+                alert("Mượn thành công");
+            } else{
+                alert("Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)");
+            }
+        }
+        console.log(`Tổng số lượt mượn trong ngày : ${borrow}`);
+    </script>
+</body>
+</html>

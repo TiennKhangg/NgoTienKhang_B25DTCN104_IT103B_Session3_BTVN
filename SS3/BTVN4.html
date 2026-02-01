@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN4</title>
+</head>
+<body>
+    <script>
+        let normal = 0;
+        let less = 0;
+        let many = 0;
+        let lost = 0;
+        let bookNumber = 0;
+        let check;
+        do{
+            let check =prompt("iếp tục kiểm kê sách tiếp theo? (có/không)").toLocaleLowerCase();
+            if(check == "có"){
+                let bookCode = prompt("Nhập mã sách :");
+                let bookName = prompt("Nhập tên sách");
+                let amount = Number(prompt("Nhập số lượng"));
+                let bookstatus = prompt(`Tình trạng sách 
+                1 - Bình thường (có thể cho mượn)
+                2 - Mất (không còn trong kho)`);
+                switch (bookstatus){
+                    case "1": 
+                    if (amount == 0){
+                        alert("Sách hết");
+                        less++;
+                        
+                    } else if(amount >= 1 && amount<=9){
+                        alert("Sách tồn kho bình thường");
+                        normal++;
+                    } else if(amount > 9){
+                        alert("Sách tồn kho nhiều");
+                        many++;
+                    }
+                    break;
+                    case "2":
+                        alert("Sách mất");
+                        lost++;
+                        break;
+                }
+                bookNumber++;
+           
+            }
+        } while (check === "không");
+        
+        document.write(`
+        Tổng số sách đã kiểm kê : ${bookNumber};
+        Số sách mất : ${lost};
+        Số sách hết hàng : ${less};
+        `)
+
+    </script>
+</body>
+</html>

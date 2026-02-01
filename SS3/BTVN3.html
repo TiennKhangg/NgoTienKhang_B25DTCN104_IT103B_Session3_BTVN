@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN3</title>
+</head>
+<body>
+    <script>
+        let fail = 0;
+        let success = 0;
+        let check = prompt("Có yêu cầu gia hạn mới không?").toLowerCase();
+        if(check == "không"){
+            alert("Không có yêu cầu gia hạn");
+        } else{
+            let name = prompt("Mời bạn nhập tên");
+            let book = prompt("Mời bạn nhập tên sách ");
+            let day = Number(prompt ("Mời bạn nhập số ngày đã mượn"));
+            let more = Number(prompt ("Mời bạn nhập số ngày muốn gia hạn"));
+            if(day + more > 60){
+                alert("Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa");
+                fail++;
+            } else if(day > 45){
+                alert("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+                fail++;
+            } else{
+                alert("Gia hạn thành công");
+                success++;
+            }
+        }
+        console.log(`
+        Số yêu cầu gia hạn thành công: ${success}
+        Số yêu cầu gia hạn bị từ chối: ${fail}
+            `);
+
+    </script>
+</body>
+</html>
